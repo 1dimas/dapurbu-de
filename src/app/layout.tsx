@@ -1,21 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
-import { CartProvider } from "@/context/CartContext";
+import { LayoutProviders } from "@/components/layout-providers";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Dapur Bu De - Kue Lezat",
-  description: "Kue kering dan lezat dari Dapur Bu De",
+  title: "Dapur Bu De",
+  description: "Nastar premium rumahan – manis, lembut, dan penuh cinta.",
 };
 
 export default function RootLayout({
@@ -24,13 +16,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased pb-14 md:pb-0`}
-      >
-        <CartProvider>
+    <html lang="en">
+      <body className={inter.className}>
+        <LayoutProviders>
           {children}
-        </CartProvider>
+        </LayoutProviders>
       </body>
     </html>
   );
